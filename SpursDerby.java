@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-// Spurs vs Arsenal. Get past the defenders and score, first to 3 wins.
+// Spurs vs Arsenal
 public class SpursDerby {
     public static final int GOALS_TO_WIN = 3;
     public static final int FULL_TIME = 90;
@@ -51,7 +51,11 @@ public class SpursDerby {
         int choice = 0;
         while (choice < 1 || choice > squad.length) {
             System.out.print("Enter 1-" + squad.length + ": ");
-            choice = input.nextInt();
+            if (input.hasNextInt()) {
+                choice = input.nextInt();
+            } else {
+                input.next(); 
+            }
         }
         return squad[choice - 1];
     }
