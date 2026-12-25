@@ -1,29 +1,20 @@
-Lasagnegate
+North London Derby
 
-A strategy game you play in the terminal, based on the last day of the 2005-06 season. The Spurs squad ate bad lasagne, and you are the team doctor with 6 hours to get them ready for West Ham.
+A turn-based soccer game you play in the terminal. Pick a Spurs player, get past the Arsenal defenders, and score. First to 3 goals wins, or whoever is ahead after 90 minutes.
 
 How to run it
 
-You need a Java JDK installed. Open a terminal in the folder with the Java files and type:
+You need a Java JDK installed.
 
 javac *.java
-java Main
-
-
-
+java SpursDerby
 How to play
-
-Each hour you pick one action:
-
-Rehydrate a player (uses water)
-Give medicine to a sick player (uses medicine, small risk)
-Give a pep talk (free, but it can backfire)
-Seal the kitchen to stop new cases for 2 hours (once per game)
-
-Sick players lose fitness every hour, and the illness can spread. The squad's average fitness decides how likely Spurs are to score in the match.
-
+w a s d to move, f to shoot
+Shots go straight right, so line up with the net (G) first
+Each player has a different pace and shooting range
+If a defender (A) tackles you, Arsenal get a 50% chance to score
+Arsenal add a defender each time you score, up to 5
 How it works
-Main.java runs the menus, the treatments, and the match
-Clinic.java tracks the time and supplies
-Squad.java holds the six players
-Player.java stores each player's fitness and whether they are sick
+Pitch.java keeps the field in a 2D char array and handles movement, tackles, and shots
+Striker.java stores each player's stats
+SpursDerby.java runs the menus and the match
